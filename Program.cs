@@ -28,7 +28,16 @@ else
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 
+// CORS — lets the website (any origin) call the chat API from a browser.
+// For production, replace AllowAnyOrigin() with .WithOrigins("https://your-site.com").
+builder.Services.AddCors(options =>
+{
+    options.AddPolicy("web", p => p.AllowAnyOrigin().AllowAnyHeader().AllowAnyMethod());
+});
+
 var app = builder.Build();
+
+app.UseCors("web");
 
 app.UseSwagger();
 app.UseSwaggerUI();

@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dubai Homes Realty — Premium Properties in Dubai</title>
+<style>
+  :root{
+    --navy:#0e1b33; --navy2:#16294d; --gold:#c8a24a; --gold2:#e0c074;
+    --ink:#1c2434; --muted:#6b7689; --bg:#f7f8fb; --line:#e6e9f0; --green:#25D366;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;font-family:'Segoe UI',system-ui,Arial,sans-serif}
+  body{background:var(--bg);color:var(--ink);line-height:1.5}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 22px}
+
+  /* Nav */
+  header{position:sticky;top:0;z-index:50;background:rgba(14,27,51,.96);backdrop-filter:blur(6px);color:#fff}
+  nav{display:flex;align-items:center;justify-content:space-between;padding:16px 22px;max-width:1180px;margin:0 auto}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px}
+  .logo .mark{width:38px;height:38px;border-radius:10px;background:linear-gradient(135deg,var(--gold),var(--gold2));display:grid;place-items:center;color:var(--navy);font-size:20px}
+  nav .links{display:flex;gap:26px;font-size:15px;color:#cdd7ea}
+  nav .links a:hover{color:#fff}
+  .cta{background:linear-gradient(135deg,var(--gold),var(--gold2));color:var(--navy);padding:9px 16px;border-radius:8px;font-weight:700;font-size:14px}
+  @media(max-width:760px){nav .links{display:none}}
+
+  /* Hero */
+  .hero{position:relative;min-height:520px;display:flex;align-items:center;
+        background:linear-gradient(rgba(14,27,51,.72),rgba(14,27,51,.78)),
+        linear-gradient(120deg,#1b3461,#0e1b33);color:#fff;overflow:hidden}
+  .hero .skyline{position:absolute;inset:auto 0 0 0;height:170px;opacity:.25;
+    background:repeating-linear-gradient(90deg,#fff 0 2px,transparent 2px 26px);
+    -webkit-mask:linear-gradient(#000,transparent);mask:linear-gradient(#000,transparent)}
+  .hero-inner{position:relative;z-index:2;padding:60px 0}
+  .hero h1{font-size:46px;line-height:1.1;font-weight:800;max-width:720px}
+  .hero p{margin-top:16px;font-size:18px;color:#d7e0f0;max-width:600px}
+  .search{margin-top:30px;background:#fff;border-radius:14px;padding:10px;display:flex;gap:8px;max-width:760px;box-shadow:0 20px 50px #00000044;flex-wrap:wrap}
+  .search select,.search input{border:0;padding:13px 14px;font-size:15px;color:var(--ink);flex:1;min-width:120px;outline:none;background:#f3f5fa;border-radius:9px}
+  .search button{background:linear-gradient(135deg,var(--navy),var(--navy2));color:#fff;border:0;border-radius:9px;padding:0 26px;font-weight:700;cursor:pointer;font-size:15px}
+  .stats{display:flex;gap:40px;margin-top:34px;flex-wrap:wrap}
+  .stats div b{font-size:28px;color:var(--gold2)}
+  .stats div span{display:block;font-size:13px;color:#b9c5dc}
+
+  /* Sections */
+  section{padding:64px 0}
+  .head{text-align:center;margin-bottom:38px}
+  .head .ey{color:var(--gold);font-weight:700;letter-spacing:1px;text-transform:uppercase;font-size:13px}
+  .head h2{font-size:34px;margin-top:6px;color:var(--navy)}
+  .head p{color:var(--muted);margin-top:8px}
+
+  /* Listings */
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+  @media(max-width:900px){.grid{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:620px){.grid{grid-template-columns:1fr}}
+  .card{background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 10px 30px #0e1b3312;border:1px solid var(--line);transition:.2s}
+  .card:hover{transform:translateY(-5px);box-shadow:0 20px 44px #0e1b3322}
+  .photo{height:200px;position:relative;display:flex;align-items:flex-end;padding:12px;color:#fff}
+  .photo span.tag{position:absolute;top:12px;left:12px;background:var(--gold);color:var(--navy);font-size:12px;font-weight:700;padding:4px 10px;border-radius:7px}
+  .photo .area{font-weight:700;font-size:15px;text-shadow:0 1px 6px #0008}
+  .p1{background:linear-gradient(135deg,#3a6ea5,#1b3461)}
+  .p2{background:linear-gradient(135deg,#b07b3a,#6a4420)}
+  .p3{background:linear-gradient(135deg,#3f8f7d,#1c4a40)}
+  .p4{background:linear-gradient(135deg,#6a5a9e,#2f2756)}
+  .p5{background:linear-gradient(135deg,#a64f5a,#5a2730)}
+  .p6{background:linear-gradient(135deg,#4a7aa6,#243b55)}
+  .body{padding:16px 18px}
+  .body .price{color:var(--navy);font-weight:800;font-size:21px}
+  .body .ttl{font-weight:600;margin:4px 0 10px;color:var(--ink)}
+  .feat{display:flex;gap:16px;color:var(--muted);font-size:14px;border-top:1px solid var(--line);padding-top:12px}
+  .feat b{color:var(--ink)}
+  .viewbtn{margin-top:14px;display:block;text-align:center;background:#f1f4fa;border:1.5px solid var(--gold);color:var(--navy2);border-radius:9px;padding:10px;font-weight:700;cursor:pointer}
+  .viewbtn:hover{background:var(--gold);color:var(--navy)}
+
+  /* Why us */
+  .why{background:var(--navy);color:#fff}
+  .why .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:30px}
+  @media(max-width:760px){.why .grid3{grid-template-columns:1fr}}
+  .why .item{text-align:center}
+  .why .ic{width:64px;height:64px;border-radius:16px;background:#ffffff14;border:1px solid #ffffff22;display:grid;place-items:center;font-size:28px;margin:0 auto 14px}
+  .why h3{color:var(--gold2)}
+  .why p{color:#c3cfe4;font-size:14.5px;margin-top:6px}
+
+  /* Contact */
+  .contact .box{background:#fff;border:1px solid var(--line);border-radius:18px;padding:34px;display:grid;grid-template-columns:1.1fr 1fr;gap:30px;box-shadow:0 12px 30px #0e1b3312}
+  @media(max-width:760px){.contact .box{grid-template-columns:1fr}}
+  .contact h2{color:var(--navy);font-size:28px}
+  .contact .field{margin-top:12px}
+  .contact input,.contact textarea{width:100%;border:1.5px solid var(--line);border-radius:10px;padding:12px;font-size:15px;outline:none}
+  .contact input:focus,.contact textarea:focus{border-color:var(--gold)}
+  .contact .send{margin-top:14px;background:linear-gradient(135deg,var(--navy),var(--navy2));color:#fff;border:0;border-radius:10px;padding:13px 24px;font-weight:700;cursor:pointer}
+  .askbox{background:linear-gradient(135deg,var(--navy),var(--navy2));color:#fff;border-radius:14px;padding:24px}
+  .askbox h3{color:var(--gold2)}
+  .askbox p{color:#cdd7ea;font-size:14.5px;margin-top:8px}
+  .askbox button{margin-top:16px;background:var(--green);color:#fff;border:0;border-radius:10px;padding:12px 18px;font-weight:700;cursor:pointer;width:100%}
+
+  /* Footer */
+  footer{background:#0a1426;color:#9fb0d0;padding:30px 0;text-align:center;font-size:13px}
+
+  /* Chat widget */
+  #chatBtn{position:fixed;bottom:22px;right:22px;z-index:100;background:linear-gradient(135deg,var(--gold),var(--gold2));color:var(--navy);
+    border:0;border-radius:50px;padding:14px 20px;font-weight:800;font-size:15px;cursor:pointer;box-shadow:0 12px 30px #0e1b3344;display:flex;align-items:center;gap:8px}
+  #chatPanel{position:fixed;bottom:84px;right:22px;z-index:100;width:360px;max-width:calc(100vw - 30px);height:520px;background:#fff;border-radius:18px;
+    box-shadow:0 24px 60px #0e1b3355;display:none;flex-direction:column;overflow:hidden;border:1px solid var(--line)}
+  #chatPanel.open{display:flex}
+  .chead{background:linear-gradient(135deg,var(--navy),var(--navy2));color:#fff;padding:14px 16px;display:flex;align-items:center;gap:10px}
+  .chead .av{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,var(--gold),var(--gold2));display:grid;place-items:center;color:var(--navy);font-weight:800}
+  .chead .st{font-size:12px;color:#9fe8c0}
+  .chead .x{margin-left:auto;cursor:pointer;font-size:20px;opacity:.8}
+  .cmsgs{flex:1;overflow-y:auto;padding:16px;background:#fafbfe;display:flex;flex-direction:column;gap:10px}
+  .b{max-width:85%;padding:10px 13px;border-radius:13px;font-size:14px;line-height:1.45}
+  .bot{align-self:flex-start;background:#fff;border:1px solid var(--line);border-bottom-left-radius:4px}
+  .usr{align-self:flex-end;background:var(--navy2);color:#fff;border-bottom-right-radius:4px}
+  .cquick{display:flex;flex-wrap:wrap;gap:7px;padding:0 16px 8px}
+  .cquick button{background:#fff;border:1.5px solid var(--gold);color:var(--navy2);border-radius:18px;padding:7px 12px;font-size:12.5px;cursor:pointer;font-weight:600}
+  .cin{display:flex;gap:7px;padding:11px;border-top:1px solid var(--line)}
+  .cin input{flex:1;border:1.5px solid var(--line);border-radius:11px;padding:11px;font-size:14px;outline:none}
+  .cin button{background:var(--navy);color:#fff;border:0;border-radius:11px;padding:0 16px;font-weight:700;cursor:pointer}
+  .typing span{width:6px;height:6px;background:#b9c2d6;border-radius:50%;display:inline-block;animation:bl 1.2s infinite}
+  .typing span:nth-child(2){animation-delay:.2s}.typing span:nth-child(3){animation-delay:.4s}
+  @keyframes bl{0%,60%,100%{opacity:.25}30%{opacity:1}}
+</style>
+</head>
+<body>
+
+<header>
+  <nav>
+    <div class="logo"><span class="mark">D</span> Dubai Homes Realty</div>
+    <div class="links">
+      <a href="#listings">Properties</a>
+      <a href="#why">Why Us</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <a class="cta" href="#contact">Book a Viewing</a>
+  </nav>
+</header>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="skyline"></div>
+  <div class="wrap hero-inner">
+    <h1>Find Your Dream Home in Dubai</h1>
+    <p>Premium apartments and villas across Dubai Marina, Downtown, Palm Jumeirah and more — with flexible payment plans.</p>
+    <div class="search">
+      <select><option>Property type</option><option>Apartment</option><option>Villa</option><option>Penthouse</option><option>Townhouse</option></select>
+      <select><option>Area</option><option>Dubai Marina</option><option>Downtown</option><option>Palm Jumeirah</option><option>Business Bay</option><option>JBR</option></select>
+      <select><option>Budget</option><option>Up to AED 1.5M</option><option>1.5M – 3M</option><option>3M – 6M</option><option>6M+</option></select>
+      <button onclick="openChat('I want to search for a property in Dubai')">Search</button>
+    </div>
+    <div class="stats">
+      <div><b>1,200+</b><span>Listings</span></div>
+      <div><b>24/7</b><span>AI Assistant</span></div>
+      <div><b>AR / EN</b><span>Bilingual support</span></div>
+      <div><b>15 yrs</b><span>Market expertise</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- LISTINGS -->
+<section id="listings">
+  <div class="wrap">
+    <div class="head">
+      <div class="ey">Featured</div>
+      <h2>Premium Properties</h2>
+      <p>Hand-picked homes across Dubai's most sought-after communities</p>
+    </div>
+    <div class="grid">
+      <div class="card">
+        <div class="photo p1"><span class="tag">For Sale</span><span class="area">📍 Dubai Marina</span></div>
+        <div class="body"><div class="price">AED 1,950,000</div><div class="ttl">2BR Sea-View Apartment</div>
+          <div class="feat"><span><b>2</b> Beds</span><span><b>2</b> Baths</span><span><b>1,180</b> sqft</span></div>
+          <div class="viewbtn" onclick="openChat('Tell me about the 2BR sea-view apartment in Dubai Marina')">View Details</div></div>
+      </div>
+      <div class="card">
+        <div class="photo p2"><span class="tag">For Sale</span><span class="area">📍 Downtown Dubai</span></div>
+        <div class="body"><div class="price">AED 3,400,000</div><div class="ttl">Burj-View Luxury Apartment</div>
+          <div class="feat"><span><b>3</b> Beds</span><span><b>3</b> Baths</span><span><b>1,750</b> sqft</span></div>
+          <div class="viewbtn" onclick="openChat('Tell me about the Burj-view apartment in Downtown Dubai')">View Details</div></div>
+      </div>
+      <div class="card">
+        <div class="photo p3"><span class="tag">Exclusive</span><span class="area">📍 Palm Jumeirah</span></div>
+        <div class="body"><div class="price">AED 12,500,000</div><div class="ttl">Signature Beachfront Villa</div>
+          <div class="feat"><span><b>5</b> Beds</span><span><b>6</b> Baths</span><span><b>6,200</b> sqft</span></div>
+          <div class="viewbtn" onclick="openChat('Tell me about the beachfront villa in Palm Jumeirah')">View Details</div></div>
+      </div>
+      <div class="card">
+        <div class="photo p4"><span class="tag">For Sale</span><span class="area">📍 Business Bay</span></div>
+        <div class="body"><div class="price">AED 1,250,000</div><div class="ttl">Modern 1BR with Canal View</div>
+          <div class="feat"><span><b>1</b> Bed</span><span><b>1</b> Bath</span><span><b>720</b> sqft</span></div>
+          <div class="viewbtn" onclick="openChat('Tell me about the 1BR canal-view in Business Bay')">View Details</div></div>
+      </div>
+      <div class="card">
+        <div class="photo p5"><span class="tag">New</span><span class="area">📍 JBR</span></div>
+        <div class="body"><div class="price">AED 2,800,000</div><div class="ttl">Beachside 2BR Residence</div>
+          <div class="feat"><span><b>2</b> Beds</span><span><b>3</b> Baths</span><span><b>1,400</b> sqft</span></div>
+          <div class="viewbtn" onclick="openChat('Tell me about the beachside 2BR in JBR')">View Details</div></div>
+      </div>
+      <div class="card">
+        <div class="photo p6"><span class="tag">For Sale</span><span class="area">📍 Dubai Hills</span></div>
+        <div class="body"><div class="price">AED 5,600,000</div><div class="ttl">4BR Family Townhouse</div>
+          <div class="feat"><span><b>4</b> Beds</span><span><b>4</b> Baths</span><span><b>3,100</b> sqft</span></div>
+          <div class="viewbtn" onclick="openChat('Tell me about the 4BR townhouse in Dubai Hills')">View Details</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section id="why" class="why">
+  <div class="wrap">
+    <div class="head"><div class="ey" style="color:var(--gold2)">Why Dubai Homes Realty</div><h2 style="color:#fff">A Smarter Way to Buy</h2></div>
+    <div class="grid3">
+      <div class="item"><div class="ic">🤖</div><h3>24/7 AI Assistant</h3><p>Get instant answers on prices, payment plans, and availability — any time, in Arabic or English.</p></div>
+      <div class="item"><div class="ic">🏖️</div><h3>Prime Communities</h3><p>Exclusive access to Dubai's best addresses: Marina, Downtown, Palm Jumeirah, and more.</p></div>
+      <div class="item"><div class="ic">📑</div><h3>Flexible Payment Plans</h3><p>60/40 plans, post-handover options, and 0% interest on select units. We handle the paperwork.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="contact">
+  <div class="wrap">
+    <div class="box">
+      <div>
+        <h2>Book a Viewing</h2>
+        <p style="color:var(--muted);margin-top:6px">Tell us what you're looking for and our team will reach out.</p>
+        <div class="field"><input placeholder="Your name"></div>
+        <div class="field"><input placeholder="Phone / WhatsApp"></div>
+        <div class="field"><input placeholder="Preferred area & budget"></div>
+        <div class="field"><textarea rows="3" placeholder="Message"></textarea></div>
+        <button class="send" onclick="alert('Thank you! Our team will contact you shortly.')">Send Request</button>
+      </div>
+      <div class="askbox">
+        <h3>Prefer to chat?</h3>
+        <p>Ask our AI assistant anything — property prices, payment plans, neighbourhoods, or book a viewing instantly. It replies in seconds, in Arabic or English.</p>
+        <button onclick="openChat('Hi, I would like help finding a property in Dubai')">💬 Chat with our AI Assistant</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  © 2026 Dubai Homes Realty · Powered by Sahl AI · Dubai, UAE
+</footer>
+
+<!-- CHAT WIDGET -->
+<button id="chatBtn" onclick="toggleChat()">💬 Chat with us</button>
+<div id="chatPanel">
+  <div class="chead">
+    <div class="av">س</div>
+    <div><div style="font-weight:700">Dubai Homes Assistant</div><div class="st">● Online · AR / EN</div></div>
+    <div class="x" onclick="toggleChat()">×</div>
+  </div>
+  <div class="cmsgs" id="cmsgs"></div>
+  <div class="cquick" id="cquick"></div>
+  <div class="cin">
+    <input id="cinp" placeholder="Type your message…" autocomplete="off">
+    <button onclick="sendMsg()">Send</button>
+  </div>
+</div>
+
+<script>
+  // ====== CONFIG: your live cloud API ======
+  const API_URL = "https://sahlai-api-mani.azurewebsites.net/api/chat/test";
+  const USER_ID = "web-" + Math.random().toString(36).slice(2,9);
+
+  const panel = document.getElementById("chatPanel");
+  const msgs  = document.getElementById("cmsgs");
+  const quick = document.getElementById("cquick");
+  const inp   = document.getElementById("cinp");
+  let greeted = false;
+
+  const quickChips = ["Properties in Dubai Marina","Payment plans","Book a viewing","Talk to an agent"];
+
+  function toggleChat(){
+    panel.classList.toggle("open");
+    if(panel.classList.contains("open") && !greeted){ greet(); }
+  }
+  function openChat(seed){
+    if(!panel.classList.contains("open")) panel.classList.add("open");
+    if(!greeted) greet();
+    if(seed) send(seed);
+  }
+  function greet(){
+    greeted = true;
+    add("bot","Welcome to Dubai Homes Realty! 🏙️ I can help you find properties, check prices and payment plans, or book a viewing. What are you looking for?");
+    renderQuick();
+  }
+  function renderQuick(){
+    quick.innerHTML="";
+    quickChips.forEach(q=>{ const b=document.createElement("button"); b.textContent=q; b.onclick=()=>send(q); quick.appendChild(b); });
+  }
+  function add(role,text){
+    const d=document.createElement("div"); d.className="b "+(role==="bot"?"bot":"usr"); d.textContent=text;
+    msgs.appendChild(d); msgs.scrollTop=msgs.scrollHeight;
+  }
+  function typing(on){
+    let t=document.getElementById("typing");
+    if(on){ if(t) return; t=document.createElement("div"); t.id="typing"; t.className="b bot typing";
+      t.innerHTML="<span></span><span></span><span></span>"; msgs.appendChild(t); msgs.scrollTop=msgs.scrollHeight; }
+    else if(t){ t.remove(); }
+  }
+  function sendMsg(){ const v=inp.value.trim(); if(v){ inp.value=""; send(v); } }
+  inp && inp.addEventListener("keydown",e=>{ if(e.key==="Enter") sendMsg(); });
+
+  async function send(text){
+    add("usr",text); quick.innerHTML=""; typing(true);
+    try{
+      const res = await fetch(API_URL,{
+        method:"POST",
+        headers:{"Content-Type":"application/json"},
+        body:JSON.stringify({from:USER_ID,text})
+      });
+      const data = await res.json();
+      typing(false);
+      add("bot", data.reply || "Thanks! Could you tell me a bit more?");
+    }catch(err){
+      typing(false);
+      add("bot","Sorry, I couldn't reach the assistant right now. Please try again, or use the contact form above.");
+    }
+  }
+</script>
+</body>
+</html>

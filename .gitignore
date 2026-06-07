@@ -7,4 +7,5 @@ appsettings.Local.json
 .env
 leads.jsonl
 
-# Local agent settin
+# Local agent settings
+.claude/

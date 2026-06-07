@@ -1,10 +1,11 @@
-<Project Sdk="Microsoft.NET.Sdk.Web">
+﻿<Project Sdk="Microsoft.NET.Sdk.Web">
 
   <PropertyGroup>
     <TargetFramework>net8.0</TargetFramework>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <RootNamespace>SahlAI.Api</RootNamespace>
+    <UserSecretsId>ca5bc0e7-6325-4673-9987-0eeaceaa60f4</UserSecretsId>
   </PropertyGroup>
 
   <ItemGroup>
