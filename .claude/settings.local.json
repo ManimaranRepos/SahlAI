@@ -1,0 +1,10 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(dotnet *)",
+      "Bash(New-Item -ItemType Directory -Force -Path \"C:\\\\Users\\\\manimaran\\\\Projects\\\\SahlAI-MVP\")",
+      "Bash(Out-Null)",
+      "Bash(Copy-Item -Recurse -Force \"C:\\\\Users\\\\manimaran\\\\AppData\\\\Roaming\\\\Claude\\\\local-agent-mode-sessions\\\\61a244c2-a88c-41e4-b0ad-5cfb1ed29878\\\\7e6bbe1d-0289-496c-85f9-3cdae2560aff\\\\local_a600e76b-36bc-4794-8b5b-8de69d956744\\\\outputs\\\\SahlAI-MVP\\\\*\" \"C:\\\\Users\\\\manimaran\\\\Projects\\\\SahlAI-MVP\\\\\"; ls \"C:\\\\Users\\\\manimaran\\\\Projects\\\\SahlAI-MVP\")"
+    ]
+  }
+}

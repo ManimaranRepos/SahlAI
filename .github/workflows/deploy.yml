@@ -1,0 +1,49 @@
+name: Build & Deploy to Azure
+
+# Deploys the Sahl AI API to Azure App Service (UAE North) on every push to main.
+#
+# One-time setup before this works:
+#   1. Create the Web App (see README → Deploy to Azure).
+#   2. In the Azure Portal, download the app's Publish Profile
+#      (Web App → Overview → "Get publish profile").
+#   3. In GitHub → repo → Settings → Secrets and variables → Actions, add a secret:
+#        Name:  AZURE_WEBAPP_PUBLISH_PROFILE
+#        Value: (paste the entire publish profile XML)
+#   4. Set the app name below to match your Web App.
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch: {}   # allow manual runs
+
+env:
+  AZURE_WEBAPP_NAME: sahlai-api          # <-- change to your Web App name
+  DOTNET_VERSION: '8.0.x'
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: ${{ env.DOTNET_VERSION }}
+
+      - name: Restore
+        run: dotnet restore
+
+      - name: Build
+        run: dotnet build --configuration Release --no-restore
+
+      - name: Publish
+        run: dotnet publish --configuration Release --no-build --output ./publish
+
+      - name: Deploy to Azure Web App
+        uses: azure/webapps-deploy@v3
+        with:
+          app-name: ${{ env.AZURE_WEBAPP_NAME }}
+          publish-profile: ${{ secrets.AZURE_WEBAPP_PUBLISH_PROFILE }}
+          package: ./publish

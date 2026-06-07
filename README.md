@@ -138,19 +138,27 @@ Point the Meta webhook to `https://sahlai-api.azurewebsites.net/webhook`.
 
 ---
 
-## 6. What to build next (production hardening)
+## 6. Included production features
 
-- **RAG**: ingest each client's catalog/policies into **Azure AI Search**; inject retrieved context in `ChatOrchestrator.BuildSystemPrompt` so answers are grounded (prices, services).
-- **Persistent history & leads**: replace `InMemoryConversationStore` with Redis/SQL Server; write captured leads to the client's **CRM** (HubSpot/Zoho/Salesforce).
-- **Webhook signature check**: validate Meta's `X-Hub-Signature-256` header for security.
-- **Booking**: integrate a calendar (clinic PMS / agency CRM) to create real appointments.
+These are already implemented in the project:
+
+- **RAG (Azure AI Search)** — `Services/RagService.cs`. When `Rag:Enabled=true`, the bot answers from the client's indexed catalog/prices/policies. Setup guide: **`deploy/index-knowledge.md`**.
+- **Lead capture + CRM push** — `Services/LeadService.cs`. Detects name + phone/email in the conversation, saves the lead to `leads.jsonl`, and POSTs it to any CRM webhook (`Crm:WebhookUrl` — HubSpot/Zoho/Salesforce/Zapier). The `/api/chat/test` response shows the captured lead.
+- **Webhook signature verification** — `Endpoints/WhatsAppWebhook.cs` validates Meta's `X-Hub-Signature-256` (HMAC-SHA256) when `WhatsApp:AppSecret` is set; auto-skipped in local dev.
+- **CI/CD** — `.github/workflows/deploy.yml` builds and deploys to Azure App Service on push to `main`. Provisioning script: **`deploy/setup-azure.sh`**.
+
+## 7. What to build next
+
+- **Persistent history**: replace `InMemoryConversationStore` with Redis/SQL Server so chat memory survives restarts and scales across instances.
+- **Real booking**: integrate a calendar (clinic PMS / agency CRM) to create actual appointments.
 - **Buttons & media**: handle WhatsApp interactive buttons, images, and templates.
+- **Vector RAG**: add embeddings (`text-embedding-3-small`) for semantic search (see `deploy/index-knowledge.md`).
 - **Multi-tenant**: one deployment serving many clients, each with its own prompt + knowledge base.
 
 ---
 
 ## Notes
 
-- This is a starter scaffold — keys are placeholders; nothing is committed.
+- This is a starter scaffold — keys are placeholders; nothing is committed (`leads.jsonl` is git-ignored).
 - Keep customer/health data on **compliant infrastructure (Azure UAE region)**.
-- Tested for structure & syntax; run `dotnet build` locally to produce binaries (the build couldn't run in the authoring sandbox due to blocked SDK download).
+- Tested for structure & syntax; run `dotnet build` locally to produce binaries (the build couldn't run in the authoring sandbox due to a blocked SDK download).

@@ -5,3 +5,6 @@ appsettings.Development.json
 appsettings.Local.json
 .vs/
 .env
+leads.jsonl
+
+# Local agent settin

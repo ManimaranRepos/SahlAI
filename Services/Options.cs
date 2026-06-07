@@ -22,6 +22,11 @@ public class WhatsAppOptions
     public string PhoneNumberId { get; set; } = "";
     /// <summary>Token you choose; must match what you enter in the Meta webhook setup.</summary>
     public string VerifyToken { get; set; } = "sahl-verify-token";
+    /// <summary>
+    /// Meta App Secret. When set, incoming webhook payloads are verified against the
+    /// X-Hub-Signature-256 header (HMAC-SHA256). Leave empty in local dev to skip the check.
+    /// </summary>
+    public string AppSecret { get; set; } = "";
     public string GraphApiVersion { get; set; } = "v21.0";
 }
 
@@ -32,4 +37,33 @@ public class BotOptions
     public string Industry { get; set; } = "realestate";
     public string BusinessName { get; set; } = "Dubai Homes Realty";
     public int HistoryTurns { get; set; } = 10;
+}
+
+/// <summary>Azure AI Search settings for RAG (bind from "Rag" config section).</summary>
+public class RagOptions
+{
+    public bool Enabled { get; set; } = false;
+    /// <example>https://your-search.search.windows.net</example>
+    public string Endpoint { get; set; } = "";
+    public string ApiKey { get; set; } = "";
+    public string IndexName { get; set; } = "knowledge";
+    /// <summary>The document field that holds the text content to return as context.</summary>
+    public string ContentField { get; set; } = "content";
+    public int TopK { get; set; } = 3;
+    public string ApiVersion { get; set; } = "2024-07-01";
+}
+
+/// <summary>CRM / lead destination settings (bind from "Crm" config section).</summary>
+public class CrmOptions
+{
+    /// <summary>
+    /// Generic webhook URL that receives captured leads as JSON (works with
+    /// HubSpot/Zoho/Salesforce inbound webhooks, Zapier, or your own endpoint).
+    /// Leave empty to only persist leads locally.
+    /// </summary>
+    public string WebhookUrl { get; set; } = "";
+    /// <summary>Optional bearer token sent as Authorization header to the webhook.</summary>
+    public string AuthToken { get; set; } = "";
+    /// <summary>Local file where captured leads are also appended (JSON lines).</summary>
+    public string LocalFile { get; set; } = "leads.jsonl";
 }
